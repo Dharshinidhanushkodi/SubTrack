@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10111a">
+    <title>SubTrack | Subscription Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>SubTrack</span>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-label">MENU</p>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#subscriptions" class="nav-link">My Subscriptions</a>
+            <a href="#payments" class="nav-link">Payment History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-icon">i</span>
+                <p>Stay on top of your recurring payments.</p>
+            </div>
+            <p class="sidebar-footer">SUBTRACK © 2026</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
+                <h1>Subscription Dashboard</h1>
+                <p class="welcome-text">Manage your subscriptions. Control your spending.</p>
+            </div>
+            <button class="primary-btn" id="addSubscriptionBtn">+ Add Subscription</button>
+        </header>
+
+        <section class="stats-grid" id="dashboard">
+            <article class="stat-card">
+                <p>Total Subscriptions</p>
+                <h2 id="totalSubscriptions">0</h2>
+                <span>All your plans</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Monthly Spending</p>
+                <h2 id="monthlySpending">₹0</h2>
+                <span>Estimated monthly cost</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Yearly Spending</p>
+                <h2 id="yearlySpending">₹0</h2>
+                <span>Estimated yearly cost</span>
+            </article>
+
+            <article class="stat-card">
+                <p>Upcoming Payments</p>
+                <h2 id="upcomingPayments">0</h2>
+                <span>Within the next 7 days</span>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel subscriptions-panel" id="subscriptions">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PLANS</p>
+                        <h2>My Subscriptions</h2>
+                    </div>
+                    <span class="count-badge" id="subscriptionCount">0 plans</span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="searchInput" placeholder="Search subscriptions...">
+
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Music">Music</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Software">Software</option>
+                        <option value="Education">Education</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="all">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Paused">Paused</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="date">Sort: Renewal Date</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <div class="subscription-list" id="subscriptionList">
+                    <div class="empty-state">
+                        <h3>No subscriptions yet</h3>
+                        <p>Add your first subscription to start tracking payments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <section class="panel upcoming-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">DON'T MISS A PAYMENT</p>
+                            <h2>Coming Up</h2>
+                        </div>
+                    </div>
+                    <div id="upcomingList" class="upcoming-list">
+                        <p class="muted-text">No upcoming payments.</p>
+                    </div>
+                </section>
+
+                <section class="panel spending-panel">
+                    <p class="eyebrow">SPENDING BREAKDOWN</p>
+                    <h2>Monthly by Category</h2>
+                    <div id="categoryBreakdown" class="category-breakdown">
+                        <p class="muted-text">Add subscriptions to see your spending.</p>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="panel history-panel" id="payments">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">TRACK YOUR PAYMENTS</p>
+                    <h2>Payment History</h2>
+                </div>
+            </div>
+            <div id="paymentHistory" class="history-list">
+                <p class="muted-text">No payment history yet.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<div class="modal-overlay" id="subscriptionModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">SUBSCRIPTION DETAILS</p>
+                <h2 id="modalTitle">Add Subscription</h2>
+            </div>
+            <button class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+        </div>
+
+        <form id="subscriptionForm">
+
+            <input type="hidden" id="subscriptionId">
+
+            <div class="form-group">
+                <label for="serviceName">Subscription Name *</label>
+                <input type="text" id="serviceName" placeholder="Example: Netflix" required maxlength="50">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Music">Music</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Software">Software</option>
+                        <option value="Education">Education</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="provider">Provider</label>
+                    <input type="text" id="provider" placeholder="Example: Netflix Inc.">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="price">Price (₹) *</label>
+                    <input type="number" id="price" min="0.01" step="0.01" placeholder="149" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="billingCycle">Billing Cycle *</label>
+                    <select id="billingCycle" required>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                        <option value="Weekly">Weekly</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate">Start Date *</label>
+                    <input type="date" id="startDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="renewalDate">Next Payment Date *</label>
+                    <input type="date" id="renewalDate" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="Active">Active</option>
+                        <option value="Paused">Paused</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <input type="text" id="paymentMethod" placeholder="UPI / Card / Other">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea id="notes" rows="3" placeholder="Add any additional details..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveSubscriptionBtn">Save Subscription</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
