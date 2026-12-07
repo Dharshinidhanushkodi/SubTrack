@@ -81,7 +81,7 @@ SubTrack/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Dharshinidhanushkodi/SubTrack.git
+git clone https://github.com/YOUR-USERNAME/SubTrack.git
 ```
 
 ### 2. Open the Project
